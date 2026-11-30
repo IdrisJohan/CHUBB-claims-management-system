@@ -12,19 +12,61 @@
 
 <div class="app-container">
 
+  <div class="role-row">
+
+    <div class="role-selector">
+
+      <label>Role:</label>
+
+      <select [(ngModel)]="selectedRole">
+
+        <option value="claimant">
+          Claimant
+        </option>
+
+        <option value="staff">
+          Claims Staff
+        </option>
+
+      </select>
+
+    </div>
+
+    <p class="role-badge">
+
+      Current Role:
+
+      <strong>
+        {{ selectedRole === 'claimant'
+            ? 'Claimant'
+            : 'Claims Staff' }}
+      </strong>
+
+    </p>
+
+  </div>
+
   <nav>
 
-    <a routerLink="/submit">
-      Submit Claim
-    </a>
+    @if (selectedRole === 'claimant') {
 
-    <a routerLink="/tracker">
-      Claim Tracker
-    </a>
+      <a routerLink="/submit">
+        Submit Claim
+      </a>
 
-    <a routerLink="/dashboard">
-      Dashboard
-    </a>
+      <a routerLink="/tracker">
+        Claim Tracker
+      </a>
+
+    }
+
+    @if (selectedRole === 'staff') {
+
+      <a routerLink="/dashboard">
+        Dashboard
+      </a>
+
+    }
 
   </nav>
 

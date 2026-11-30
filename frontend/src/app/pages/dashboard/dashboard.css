@@ -66,3 +66,67 @@ td {
 .rejected-card {
   border-left: 6px solid #ef4444;
 }
+
+.status-badge {
+
+  padding: 6px 12px;
+
+  border-radius: 20px;
+
+  font-size: 12px;
+
+  font-weight: bold;
+}
+
+.approved {
+
+  background: #dcfce7;
+
+  color: #15803d;
+}
+
+.submitted {
+
+  background: #fef3c7;
+
+  color: #b45309;
+}
+
+.rejected {
+
+  background: #fee2e2;
+
+  color: #b91c1c;
+}
+
+.approve-btn {
+
+  background: #10b981;
+
+  color: white;
+
+  border: none;
+
+  padding: 8px 15px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  margin-right: 8px;
+}
+
+.reject-btn {
+
+  background: #ef4444;
+
+  color: white;
+
+  border: none;
+
+  padding: 8px 15px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+}

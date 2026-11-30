@@ -3,9 +3,10 @@ package com.idris.claims.controller;
 import com.idris.claims.entity.Claim;
 import com.idris.claims.service.ClaimService;
 import org.springframework.web.bind.annotation.*;
-
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Optional;
+import com.idris.claims.dto.request.CreateClaimRequest;
 
 @RestController
 @RequestMapping("/api/claims")
@@ -27,9 +28,12 @@ public class ClaimController {
         return claimService.getClaimById(id);
     }
 
-    @PostMapping
-    public Claim createClaim(@RequestBody Claim claim) {
-        return claimService.createClaim(claim);
+   @PostMapping
+    public Claim createClaim(
+            @Valid
+            @RequestBody CreateClaimRequest request) {
+
+        return claimService.createClaim(request);
     }
 
     @PutMapping("/{claimId}/assign/{staffId}")
@@ -38,6 +42,16 @@ public class ClaimController {
             @PathVariable Long staffId) {
 
         return claimService.assignClaim(claimId, staffId);
+    }
+
+    @PutMapping("/{id}/approve")
+    public Claim approveClaim(@PathVariable Long id) {
+        return claimService.approveClaim(id);
+    }
+
+    @PutMapping("/{id}/reject")
+    public Claim rejectClaim(@PathVariable Long id) {
+        return claimService.rejectClaim(id);
     }
 
 

@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { ClaimService } from '../../services/claim.service';
+import { ChangeDetectorRef } from '@angular/core';
+
 
 @Component({
   selector: 'app-claim-tracker',
@@ -16,18 +18,30 @@ export class ClaimTracker {
 
   claim: any = null;
 
-  constructor(private claimService: ClaimService) {}
+  constructor(
+    private claimService: ClaimService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   searchClaim(): void {
 
     this.claimService.getClaim(Number(this.claimId))
       .subscribe({
+
         next: (data) => {
+
           this.claim = data;
+
+          this.cdr.detectChanges();
+
         },
+
         error: () => {
+
           alert('Claim not found');
+
         }
+
       });
   }
 }

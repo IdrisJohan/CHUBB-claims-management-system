@@ -1,0 +1,78 @@
+.tracker-card {
+
+  background: white;
+
+  padding: 40px;
+
+  border-radius: 16px;
+
+  margin-bottom: 30px;
+
+  box-shadow:
+      0 4px 18px rgba(0,0,0,.08);
+
+  border-top:
+      6px solid #14b8c8;
+}
+
+.search-row {
+
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.search-row input {
+
+  flex: 1;
+
+  padding: 12px;
+
+  border-radius: 8px;
+
+  border: 1px solid #d1d5db;
+}
+
+.search-row button {
+
+  background: #14b8c8;
+
+  color: white;
+
+  border: none;
+
+  padding: 12px 24px;
+
+  border-radius: 8px;
+}
+
+.result-card {
+
+  background: white;
+
+  border-radius: 16px;
+
+  padding: 30px;
+
+  box-shadow:
+    0 4px 18px rgba(0,0,0,.08);
+}
+
+.detail {
+
+  margin-bottom: 20px;
+}
+
+.detail span {
+
+  display: block;
+
+  color: #64748b;
+}
+
+.status {
+
+  color: #10b981;
+}

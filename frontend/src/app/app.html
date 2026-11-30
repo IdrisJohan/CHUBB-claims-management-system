@@ -1,11 +1,33 @@
-<h1>Claims Management System</h1>
+<div class="top-banner">
 
-<nav>
-  <a routerLink="/submit">Submit Claim</a> |
-  <a routerLink="/tracker">Claim Tracker</a> |
-  <a routerLink="/dashboard">Dashboard</a>
-</nav>
+  <div class="banner-content">
+    <h1>Claims Management System</h1>
 
-<hr>
+    <p>
+      Submit, track and monitor insurance claims efficiently.
+    </p>
+  </div>
 
-<router-outlet></router-outlet>
+</div>
+
+<div class="app-container">
+
+  <nav>
+
+    <a routerLink="/submit">
+      Submit Claim
+    </a>
+
+    <a routerLink="/tracker">
+      Claim Tracker
+    </a>
+
+    <a routerLink="/dashboard">
+      Dashboard
+    </a>
+
+  </nav>
+
+  <router-outlet></router-outlet>
+
+</div>

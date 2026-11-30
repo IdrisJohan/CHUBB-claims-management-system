@@ -41,16 +41,45 @@ export class DashboardComponent implements OnInit {
     private cdr: ChangeDetectorRef
   ) {}
 
-  ngOnInit(): void {
+  loadClaims(): void {
 
     this.claimService.getAllClaims().subscribe((data: any) => {
-
-      console.log('API Response:', data);
 
       this.claims = data;
 
       this.cdr.detectChanges();
 
     });
+
+  }
+
+  approveClaim(id: number): void {
+
+    this.claimService
+        .approveClaim(id)
+        .subscribe(() => {
+
+          this.loadClaims();
+
+        });
+
+  }
+
+  rejectClaim(id: number): void {
+
+    this.claimService
+        .rejectClaim(id)
+        .subscribe(() => {
+
+          this.loadClaims();
+
+        });
+
+  }
+
+  ngOnInit(): void {
+
+    this.loadClaims();
+
   }
 }

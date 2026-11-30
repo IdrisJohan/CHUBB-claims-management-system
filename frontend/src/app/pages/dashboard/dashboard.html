@@ -2,22 +2,22 @@
 
 <div class="stats-container">
 
-  <div class="card">
+  <div class="card total-card">
     <h3>Total Claims</h3>
     <p>{{ totalClaims }}</p>
   </div>
 
-  <div class="card">
+  <div class="card submitted-card">
     <h3>Submitted</h3>
     <p>{{ submittedClaims }}</p>
   </div>
 
-  <div class="card">
+  <div class="card approved-card">
     <h3>Approved</h3>
     <p>{{ approvedClaims }}</p>
   </div>
 
-  <div class="card">
+  <div class="card rejected-card">
     <h3>Rejected</h3>
     <p>{{ rejectedClaims }}</p>
   </div>
@@ -33,6 +33,7 @@
     <th>Claim Number</th>
     <th>Claimant</th>
     <th>Status</th>
+    <th>Actions</th>
   </tr>
 
   @for (claim of claims; track claim.id) {
@@ -41,7 +42,51 @@
       <td>{{ claim.id }}</td>
       <td>{{ claim.claimNumber }}</td>
       <td>{{ claim.claimantName }}</td>
-      <td>{{ claim.status }}</td>
+      <td>
+
+        <span
+        class="status-badge"
+        [ngClass]="{
+
+            'approved':
+            claim.status === 'APPROVED',
+
+            'submitted':
+            claim.status === 'SUBMITTED',
+
+            'rejected':
+            claim.status === 'REJECTED'
+
+        }">
+
+        {{ claim.status }}
+
+        </span>
+
+        </td>
+      <td>
+
+        @if (claim.status === 'SUBMITTED') {
+
+            <button
+            class="approve-btn"
+            (click)="approveClaim(claim.id)">
+
+            Approve
+
+            </button>
+
+            <button
+            class="reject-btn"
+            (click)="rejectClaim(claim.id)">
+
+            Reject
+
+            </button>
+
+        }
+
+        </td>
     </tr>
 
   }

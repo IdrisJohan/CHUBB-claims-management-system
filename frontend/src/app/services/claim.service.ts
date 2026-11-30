@@ -30,4 +30,19 @@ export class ClaimService {
   createClaim(claim: any): Observable<any> {
     return this.http.post(this.apiUrl, claim);
   }
+
+    approveClaim(id: number): Observable<any> {
+    return this.http.put(
+        `${this.apiUrl}/${id}/approve`,
+        {}
+    );
+    }
+
+    rejectClaim(id: number): Observable<any> {
+    return this.http.put(
+        `${this.apiUrl}/${id}/reject`,
+        {}
+    );
+    }
+
 }

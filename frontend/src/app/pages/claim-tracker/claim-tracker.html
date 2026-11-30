@@ -1,37 +1,66 @@
-<h1>Claim Tracker</h1>
+<div class="tracker-card">
 
-<div>
+  <h1>Claim Tracker</h1>
 
-  <label>Claim ID</label>
+  <p class="subtitle">
+    Enter the Claim ID to view claim information.
+  </p>
 
-  <input
-    type="number"
-    [(ngModel)]="claimId">
+  <div class="search-row">
 
-  <button (click)="searchClaim()">
-    Search
-  </button>
+    <input
+      type="number"
+      placeholder="Example: 1"
+      [(ngModel)]="claimId">
+
+    <button (click)="searchClaim()">
+      Search
+    </button>
+
+  </div>
 
 </div>
 
-<hr>
-
 @if (claim) {
 
-  <h3>Claim Details</h3>
+<div class="result-card">
 
-  <p><strong>Claim Number:</strong> {{ claim.claimNumber }}</p>
+  <h2>{{ claim.claimNumber }}</h2>
 
-  <p><strong>Name:</strong> {{ claim.claimantName }}</p>
+  <div class="detail">
 
-  <p><strong>Email:</strong> {{ claim.claimantEmail }}</p>
+    <span>Name</span>
 
-  <p><strong>Status:</strong> {{ claim.status }}</p>
+    <strong>{{ claim.claimantName }}</strong>
 
-  <p><strong>Description:</strong> {{ claim.description }}</p>
+  </div>
 
-  <p><strong>Assigned Staff:</strong>
-    {{ claim.assignedStaff?.name || 'Not Assigned' }}
-  </p>
+  <div class="detail">
+
+    <span>Email</span>
+
+    <strong>{{ claim.claimantEmail }}</strong>
+
+  </div>
+
+  <div class="detail">
+
+    <span>Status</span>
+
+    <strong class="status">
+      {{ claim.status }}
+    </strong>
+
+  </div>
+
+  <div class="detail">
+
+    <span>Description</span>
+
+    <strong>{{ claim.description }}</strong>
+
+  </div>
+
+</div>
 
 }

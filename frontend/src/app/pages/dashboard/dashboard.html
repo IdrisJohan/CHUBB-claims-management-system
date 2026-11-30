@@ -1,2 +1,23 @@
-<h2>Dashboard</h2>
-<p>Claims statistics will appear here.</p>
+<h1>Claims Dashboard</h1>
+
+<p>Total Claims: {{ claims.length }}</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Claim Number</th>
+      <th>Claimant</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (claim of claims; track claim.id) {
+      <tr>
+        <td>{{ claim.claimNumber }}</td>
+        <td>{{ claim.claimantName }}</td>
+        <td>{{ claim.status }}</td>
+      </tr>
+    }
+  </tbody>
+</table>

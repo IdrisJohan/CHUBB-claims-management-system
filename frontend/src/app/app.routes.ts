@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 
 import { ClaimSubmission } from './pages/claim-submission/claim-submission';
 import { ClaimTracker } from './pages/claim-tracker/claim-tracker';
-import { Dashboard } from './pages/dashboard/dashboard';
+import { DashboardComponent } from './pages/dashboard/dashboard';
 
 export const routes: Routes = [
   {
@@ -15,7 +15,7 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
-    component: Dashboard
+    component: DashboardComponent
   },
   {
     path: '',

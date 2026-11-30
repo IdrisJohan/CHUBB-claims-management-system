@@ -12,6 +12,28 @@ import { ChangeDetectorRef } from '@angular/core';
 })
 export class DashboardComponent implements OnInit {
 
+  get totalClaims(): number {
+  return this.claims.length;
+  }
+
+  get approvedClaims(): number {
+    return this.claims.filter(
+      (c: any) => c.status === 'APPROVED'
+    ).length;
+  }
+
+  get submittedClaims(): number {
+    return this.claims.filter(
+      (c: any) => c.status === 'SUBMITTED'
+    ).length;
+  }
+
+  get rejectedClaims(): number {
+    return this.claims.filter(
+      (c: any) => c.status === 'REJECTED'
+    ).length;
+  }
+
   claims: any[] = [];
 
   constructor(

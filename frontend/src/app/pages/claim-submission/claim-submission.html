@@ -1,2 +1,53 @@
-<h2>Claim Submission</h2>
-<p>Submit a new insurance claim.</p>
+<h1>Submit New Claim</h1>
+
+<form (ngSubmit)="submitClaim()">
+
+  <div>
+    <label>Claim Number</label>
+    <br>
+    <input
+      type="text"
+      [(ngModel)]="claim.claimNumber"
+      name="claimNumber">
+  </div>
+
+  <br>
+
+  <div>
+    <label>Claimant Name</label>
+    <br>
+    <input
+      type="text"
+      [(ngModel)]="claim.claimantName"
+      name="claimantName">
+  </div>
+
+  <br>
+
+  <div>
+    <label>Email</label>
+    <br>
+    <input
+      type="email"
+      [(ngModel)]="claim.claimantEmail"
+      name="claimantEmail">
+  </div>
+
+  <br>
+
+  <div>
+    <label>Description</label>
+    <br>
+    <textarea
+      [(ngModel)]="claim.description"
+      name="description">
+    </textarea>
+  </div>
+
+  <br>
+
+  <button type="submit">
+    Submit Claim
+  </button>
+
+</form>

@@ -1,2 +1,37 @@
-<h2>Claim Tracker</h2>
-<p>Track existing claims.</p>
+<h1>Claim Tracker</h1>
+
+<div>
+
+  <label>Claim ID</label>
+
+  <input
+    type="number"
+    [(ngModel)]="claimId">
+
+  <button (click)="searchClaim()">
+    Search
+  </button>
+
+</div>
+
+<hr>
+
+@if (claim) {
+
+  <h3>Claim Details</h3>
+
+  <p><strong>Claim Number:</strong> {{ claim.claimNumber }}</p>
+
+  <p><strong>Name:</strong> {{ claim.claimantName }}</p>
+
+  <p><strong>Email:</strong> {{ claim.claimantEmail }}</p>
+
+  <p><strong>Status:</strong> {{ claim.status }}</p>
+
+  <p><strong>Description:</strong> {{ claim.description }}</p>
+
+  <p><strong>Assigned Staff:</strong>
+    {{ claim.assignedStaff?.name || 'Not Assigned' }}
+  </p>
+
+}

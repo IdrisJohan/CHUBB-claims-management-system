@@ -2,11 +2,19 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
+export interface CreateClaimRequest {
+  claimNumber: string;
+  claimantName: string;
+  claimantEmail: string;
+  description: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
-export class ClaimService {
 
+export class ClaimService {
+    
   private apiUrl = 'http://localhost:8080/api/claims';
 
   constructor(private http: HttpClient) {}

@@ -31,4 +31,14 @@ public class ClaimController {
     public Claim createClaim(@RequestBody Claim claim) {
         return claimService.createClaim(claim);
     }
+
+    @PutMapping("/{claimId}/assign/{staffId}")
+    public Claim assignClaim(
+            @PathVariable Long claimId,
+            @PathVariable Long staffId) {
+
+        return claimService.assignClaim(claimId, staffId);
+    }
+
+
 }

@@ -1,0 +1,49 @@
+<h1>Claims Dashboard</h1>
+
+<div class="stats-container">
+
+  <div class="card">
+    <h3>Total Claims</h3>
+    <p>{{ totalClaims }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Submitted</h3>
+    <p>{{ submittedClaims }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Approved</h3>
+    <p>{{ approvedClaims }}</p>
+  </div>
+
+  <div class="card">
+    <h3>Rejected</h3>
+    <p>{{ rejectedClaims }}</p>
+  </div>
+
+</div>
+
+<h2>Claims List</h2>
+
+<table>
+
+  <tr>
+    <th>ID</th>
+    <th>Claim Number</th>
+    <th>Claimant</th>
+    <th>Status</th>
+  </tr>
+
+  @for (claim of claims; track claim.id) {
+
+    <tr>
+      <td>{{ claim.id }}</td>
+      <td>{{ claim.claimNumber }}</td>
+      <td>{{ claim.claimantName }}</td>
+      <td>{{ claim.status }}</td>
+    </tr>
+
+  }
+
+</table>

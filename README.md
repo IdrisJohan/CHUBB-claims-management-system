@@ -129,7 +129,7 @@ Spring Boot REST API
        |
        ▼
 PostgreSQL Database
-
+```
 ---
 
 ## Prerequisites
@@ -298,12 +298,20 @@ http://localhost:4200
 
 ---
 
-## Database Scripts
+## Database Configuration
 
-### schema.sql
+The application uses PostgreSQL as its persistence layer.
 
-Contains the SQL schema definitions used to create the application's database tables.
+Database interactions are handled through Spring Data JPA and Hibernate ORM.
 
+Tables are generated automatically from the JPA entity classes during application startup using:
+
+```yaml
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: update
+```
 Tables include:
 
 - Claims

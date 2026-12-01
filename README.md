@@ -318,17 +318,6 @@ Tables include:
 - Staff
 - Claim Documents
 
-### seed-data.sql
-
-Contains sample records used during development and testing.
-
-The script inserts:
-
-- Sample claims staff
-- Sample claims records
-
-This allows the application to be demonstrated immediately after startup.
-
 ---
 
 ## Assumptions

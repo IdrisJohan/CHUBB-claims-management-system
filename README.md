@@ -347,5 +347,3 @@ Potential future improvements include:
 ## Author
 
 Muhammad Idris Bin Johan Ariff
-
-Developed as part of the CHUBB Take-Home Assignment.
